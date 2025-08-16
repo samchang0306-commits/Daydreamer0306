@@ -1,0 +1,75 @@
+/* 由上至下解析, 第一個看到的 css rule */
+p {
+  color: gray; /* 分數: 0,0,0,1 */
+}
+/* 由上至下解析, 以後面解析到的 css rule 為主 */
+p {
+  color: blue; /* 分數: 0,0,0,1 ，第二個應該也要是紅色，然而style的權限最高，所以是黃色*/
+}
+
+p.highlight {
+  color: yellow; /* 分數: 0,0,1,1，在所也hightlight class中，所有p元素都是黃色 */
+}
+
+.highlight {
+  color: green; /* 分數: 0,0,1,0 ，泛指所有hightlight*/
+}
+
+#myText {
+  color: red; /* 分數: 0,1,0,0 */
+}
+
+p#myText {
+  color: orange; /* 分數: 0,1,0,1 */
+}
+
+p#myText.highlight {
+  color: purple; /* 分數: 0,1,1,1 */
+}
+
+p#myText.highlight {
+  color: brown !important; /* !important=>最高優先 */
+}
+
+
+.highlight-div {
+  color: black;  
+}
+
+/* 由上至下解析, 這是解析到的最後一個 css rule，所有在hightlight中的div之p都是粉紅色 */
+.highlight-div p {
+  color: pink;  
+}
+
+.highlight-div p:hover {
+  background-color: #0056b3; /* 滑過時背景變深 */
+  transform: scale(1.05); /* 滑過時稍微放大 */
+}
+    .box {
+      background-color: lightblue; /* 內容背景色 */
+      padding: 20px 30px;      /* 內距（padding） */
+      margin: 30px;             /* 外距（margin） */
+      /* 邊框（border） */
+      border-width: 5px;
+      border-style: solid;
+      border-color: blue;
+      text-align:center
+      
+    }
+    .fixed-box {
+      width: 200px;             /* 內容區域寬度 */
+      height: 100px;            /* 內容區域高度 */
+      overflow: auto;           /* 自動判斷是否產生內部卷軸 */
+      margin: auto
+    }
+
+    body {
+      background-color: #f8f8f8;
+    }
+
+#borderimg {
+  border: 10px none transparent; 
+  padding: 15px;
+  border-image: url("./images/border.png") 30 round;
+  border-image-width: 100px; /* 明確指定邊框圖片的寬度 */
+}
