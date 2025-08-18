@@ -1,0 +1,196 @@
+body {
+    font-family: sans-serif;
+    padding: 40px;
+    background-color: #fafafa; /* 舊有的背景顏色 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    /* 以下是新增的背景圖片相關樣式 */
+    background-image: url('https://pic.chaopx.com/chao_origin_pic/20/24/03/f9780268a7ef78f33f9753e8500140d1.png!/fw/572/quality/90/unsharp/true/compress/true'); /* 將網址替換成您的圖片網址 */
+    background-repeat: no-repeat; /* 不重複背景圖片 */
+    background-size: cover; /* 讓圖片覆蓋整個視窗，保持比例 */
+    background-attachment: fixed; /* 讓背景圖片固定不動 */
+    background-position: center; /* 讓背景圖片置中 */
+}
+
+/* 為了讓文字在圖片上清晰可見，可能需要調整文字顏色或增加背景遮罩 */
+.container {
+    background-color: rgba(255, 255, 255, 0.8); /* 半透明白色背景，讓內容更清晰 */
+    padding: 20px;
+    border-radius: 10px;
+}
+
+header {
+  text-align: center; 
+  margin-bottom: 2rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.button {
+    display: inline-block;
+    padding: 15px 25px;
+    font-size: 24px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    outline: none;
+    color: #fff;
+    background-color: #090909;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 9px #999;
+    transition: background-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.button:hover {
+    background-color: #333;
+}
+
+.button:active {
+    background-color: #555;
+    box-shadow: 0 5px #666;
+    transform: translateY(4px);
+}
+
+.week-days {
+    display: grid;
+    grid-template-columns: repeat(7, 160px);
+    grid-gap: 10px;
+    justify-content: center;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.week-days h3 {
+    text-align: center;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(7, 160px);
+    grid-gap: 10px;
+    justify-content: center;
+}
+
+.block {
+    width: 160px;
+    height: 160px;
+    border-radius: 6px;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.block:hover {
+    transform: scale(1.05);
+}
+
+.block h2 {
+    text-align: center;
+    margin: 0;
+    line-height: 160px; /* 與 .block 的 height 相同 */
+    font-size: 2.5rem;
+    color: #070707;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    z-index: 2;
+}
+
+.congratulationButton{
+margin-top: 20px;
+padding: 12px;
+background-color: #007bff;
+color: white;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+width: 100%;
+font-size: 16px;
+}
+
+
+
+.congratulationButton:hover {
+background-color: #0056b3;
+}
+
+
+.hidden {
+display: none;
+}
+
+#congratulationMessage {
+text-align: center;
+margin-top: 20px;
+color: green;
+font-size: 18px;
+}
+
+.mobile-day-label {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    /* 調整 body 內距 */
+    body {
+        padding: 20px;
+    }
+    
+    /* 隱藏大螢幕的星期標題 */
+    .week-days {
+        display: none;
+    }
+
+    /* 調整 header 文字大小 */
+    header h1 {
+        font-size: 2rem;
+    }
+    header p {
+        font-size: 1rem;
+    }
+
+    /* 調整按鈕大小 */
+    .button {
+        padding: 10px 15px;
+        font-size: 16px;
+    }
+
+    /* 將日曆網格變成單列垂直排版 */
+    .grid {
+        grid-template-columns: 1fr; /* 單列排版 */
+        grid-gap: 5px; /* 縮小間距 */
+    }
+    
+    /* 調整方塊尺寸和內容 */
+    .block {
+        width: 100%;
+        height: 80px;
+        display: flex; /* 使用 Flexbox 來排版內部元素 */
+        justify-content: flex-start; /* 讓內容靠左對齊 */
+        align-items: center; /* 讓內容垂直置中 */
+        padding-left: 10px; /* 增加左側內距 */
+    }
+
+    /* 顯示手機版星期標籤 */
+    .mobile-day-label {
+        display: inline-block;
+        font-weight: bold;
+        margin-right: 15px;
+        font-size: 1rem;
+    }
+
+    .block h2 {
+        font-size: 1.5rem; /* 縮小日期文字大小 */
+        line-height: normal; /* 移除 line-height，讓 Flexbox 處理垂直置中 */
+        margin: 0;
+    }
+
+    /* 調整恭喜訊息按鈕的寬度 */
+    .congratulationButton {
+        width: 80%;
+    }
+}
